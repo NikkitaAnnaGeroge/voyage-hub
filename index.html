@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Explorer Hub - Premium Global Dashboard</title>
+    <!-- Google Fonts: Outfit for modern, rounded headings; Inter for highly readable body copy -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Decorative blurred ambient background blobs -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-card">
+            <!-- Branding Header -->
+            <div class="sidebar-header">
+                <div class="logo-group">
+                    <div class="logo-symbol">
+                        <svg viewBox="0 0 24 24" stroke="url(#logo-grad)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <defs>
+                                <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#818cf8" />
+                                    <stop offset="100%" stop-color="#c084fc" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                        </svg>
+                    </div>
+                    <h2>Voyage<span>Hub</span></h2>
+                </div>
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="btn-theme-toggle" aria-label="Toggle Theme">
+                    <div class="theme-icon sun-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </div>
+                    <div class="theme-icon moon-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Search Area -->
+            <div class="search-section">
+                <div class="search-control">
+                    <div class="search-icon-decor">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <input type="text" id="search-input" placeholder="Search countries..." autocomplete="off">
+                    <button id="clear-search" class="btn-clear-search" aria-label="Clear search" style="display: none;">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div class="shortcut-tip">/</div>
+                </div>
+                <!-- Autocomplete Dropdown List -->
+                <div id="autocomplete-list" class="autocomplete-dropdown hidden"></div>
+            </div>
+
+            <!-- Quick Dashboard Metrics -->
+            <div class="metrics-container" id="metrics-widget">
+                <div class="metric-card" title="Total unique countries searched">
+                    <div class="metric-icon color-blue">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </div>
+                    <div class="metric-content">
+                        <span class="value" id="stat-countries-searched">0</span>
+                        <span class="label">Explored</span>
+                    </div>
+                </div>
+                <div class="metric-card" title="Total saved favorite countries">
+                    <div class="metric-icon color-gold">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <div class="metric-content">
+                        <span class="value" id="stat-favorites-count">0</span>
+                        <span class="label">Favorites</span>
+                    </div>
+                </div>
+                <div class="metric-card" title="Recent search history items">
+                    <div class="metric-icon color-purple">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="metric-content">
+                        <span class="value" id="stat-recents-count">0</span>
+                        <span class="label">History</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Favorites List Panel -->
+            <div class="list-section" id="favorites-section">
+                <div class="section-header">
+                    <h3>Favorites</h3>
+                    <span class="badge badge-primary" id="favorites-badge">0</span>
+                </div>
+                <div class="section-scrollable" id="favorites-list">
+                    <!-- Loaded dynamically via JS -->
+                    <div class="list-empty-state">
+                        <p>No favorites saved yet.</p>
+                        <small>Tap the star icon on any country card to bookmark it.</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent History Panel -->
+            <div class="list-section" id="recents-section">
+                <div class="section-header">
+                    <h3>Recent Searches</h3>
+                    <button id="clear-recents-btn" class="btn-text">Clear</button>
+                </div>
+                <div class="recents-list-tags" id="recents-list">
+                    <!-- Loaded dynamically via JS -->
+                    <div class="list-empty-state">
+                        <p>No recent history.</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Display Pane -->
+        <main class="main-content">
+            <!-- 1. Welcome Screen (Default View) -->
+            <div id="welcome-view" class="view-panel welcome-panel glass-card">
+                <div class="welcome-hero">
+                    <div class="welcome-hero-art">
+                        <svg class="orbit-art" viewBox="0 0 200 200" width="120" height="120">
+                            <circle cx="100" cy="100" r="80" stroke="rgba(255, 255, 255, 0.05)" stroke-width="1.5" fill="none" />
+                            <circle cx="100" cy="100" r="50" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1.5" fill="none" />
+                            <circle cx="100" cy="100" r="25" fill="url(#center-glow)" />
+                            
+                            <!-- Animated satellite -->
+                            <circle cx="100" cy="50" r="4" fill="#a78bfa" class="satellite-orbit-1" />
+                            <circle cx="50" cy="100" r="5" fill="#60a5fa" class="satellite-orbit-2" />
+                            
+                            <defs>
+                                <radialGradient id="center-glow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="rgba(129, 140, 248, 0.4)" />
+                                    <stop offset="100%" stop-color="rgba(129, 140, 248, 0)" />
+                                </radialGradient>
+                            </defs>
+                        </svg>
+                        <div class="globe-logo">
+                            <svg viewBox="0 0 24 24" width="48" height="48" stroke="url(#welcome-grad)" stroke-width="1.5" fill="none">
+                                <defs>
+                                    <linearGradient id="welcome-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#818cf8" />
+                                        <stop offset="50%" stop-color="#c084fc" />
+                                        <stop offset="100%" stop-color="#38bdf8" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M2 12h20"></path>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                <path d="M12 2v20"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h2>Explore the Globe</h2>
+                    <p>Search for global details, capital weather conditions, and demographic profiles. Choose a popular destination below or search above to begin your journey.</p>
+                </div>
+
+                <div class="presets-section">
+                    <h4>Featured Destinations</h4>
+                    <div class="presets-grid">
+                        <button class="featured-card" data-country="Japan">
+                            <div class="featured-bg" style="background-image: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=400&q=80')"></div>
+                            <div class="featured-overlay"></div>
+                            <span class="featured-flag">🇯🇵</span>
+                            <div class="featured-info">
+                                <span class="featured-name">Japan</span>
+                                <span class="featured-capital">Tokyo</span>
+                            </div>
+                        </button>
+                        <button class="featured-card" data-country="Italy">
+                            <div class="featured-bg" style="background-image: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=400&q=80')"></div>
+                            <div class="featured-overlay"></div>
+                            <span class="featured-flag">🇮🇹</span>
+                            <div class="featured-info">
+                                <span class="featured-name">Italy</span>
+                                <span class="featured-capital">Rome</span>
+                            </div>
+                        </button>
+                        <button class="featured-card" data-country="Brazil">
+                            <div class="featured-bg" style="background-image: url('https://images.unsplash.com/photo-1481349518771-20055b2a7b24?auto=format&fit=crop&w=400&q=80')"></div>
+                            <div class="featured-overlay"></div>
+                            <span class="featured-flag">🇧🇷</span>
+                            <div class="featured-info">
+                                <span class="featured-name">Brazil</span>
+                                <span class="featured-capital">Brasília</span>
+                            </div>
+                        </button>
+                        <button class="featured-card" data-country="Australia">
+                            <div class="featured-bg" style="background-image: url('https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=400&q=80')"></div>
+                            <div class="featured-overlay"></div>
+                            <span class="featured-flag">🇦🇺</span>
+                            <div class="featured-info">
+                                <span class="featured-name">Australia</span>
+                                <span class="featured-capital">Canberra</span>
+                            </div>
+                        </button>
+                        <button class="featured-card" data-country="Egypt">
+                            <div class="featured-bg" style="background-image: url('https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=400&q=80')"></div>
+                            <div class="featured-overlay"></div>
+                            <span class="featured-flag">🇪🇬</span>
+                            <div class="featured-info">
+                                <span class="featured-name">Egypt</span>
+                                <span class="featured-capital">Cairo</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Loading State View -->
+            <div id="loading-view" class="view-panel loading-panel hidden">
+                <div class="skeleton-hero glass-card">
+                    <div class="shimmer skeleton-flag"></div>
+                    <div class="skeleton-text-group">
+                        <div class="shimmer skeleton-title"></div>
+                        <div class="shimmer skeleton-subtitle"></div>
+                        <div class="shimmer skeleton-badge"></div>
+                    </div>
+                </div>
+                <div class="skeleton-grid">
+                    <div class="shimmer skeleton-card glass-card"></div>
+                    <div class="shimmer skeleton-card glass-card"></div>
+                    <div class="shimmer skeleton-card glass-card"></div>
+                </div>
+            </div>
+
+            <!-- 3. Error / Not Found View -->
+            <div id="error-view" class="view-panel error-panel glass-card hidden">
+                <div class="error-art">
+                    <svg viewBox="0 0 24 24" width="64" height="64" stroke="currentColor" stroke-width="1.5" fill="none">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                </div>
+                <h2>Destination Unknown</h2>
+                <p id="error-message">We couldn't retrieve information for the specified country. Please check spelling and try again.</p>
+                <button id="error-retry" class="btn-primary">Return Home</button>
+            </div>
+
+            <!-- 4. Explorer Panel (Detailed View) -->
+            <div id="explorer-view" class="view-panel explorer-panel hidden">
+                <!-- Country Main Banner Header -->
+                <header class="country-hero glass-card" id="country-hero-banner">
+                    <div class="hero-bg-cover" id="country-hero-bg"></div>
+                    <div class="hero-glass-overlay"></div>
+                    <div class="hero-content">
+                        <div class="flag-container">
+                            <img id="country-flag" src="" alt="Country Flag" class="flag-image">
+                        </div>
+                        <div class="country-meta">
+                            <div class="title-row">
+                                <h1 id="country-name">Japan</h1>
+                                <button id="toggle-favorite-btn" class="btn-favorite" aria-label="Bookmark country">
+                                    <svg class="star-icon" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+                                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p id="country-official-name" class="official-name">Nippon</p>
+                            <span class="badge region-badge" id="country-region">Asia</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Information Dashboard Grid -->
+                <div class="details-grid">
+                    <!-- Card 1: Demographics -->
+                    <section class="details-card glass-card card-demographics">
+                        <div class="card-title">
+                            <div class="card-icon val-indigo">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <h3>Demographics</h3>
+                        </div>
+                        <ul class="stats-list">
+                            <li>
+                                <span class="label">Population</span>
+                                <span class="value" id="info-population">0</span>
+                            </li>
+                            <li>
+                                <span class="label">Languages</span>
+                                <span class="value" id="info-languages">N/A</span>
+                            </li>
+                            <li>
+                                <span class="label">Currencies</span>
+                                <span class="value" id="info-currency">N/A</span>
+                            </li>
+                            <li>
+                                <span class="label">Subregion</span>
+                                <span class="value" id="info-subregion">N/A</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Card 2: Geography -->
+                    <section class="details-card glass-card card-geography">
+                        <div class="card-title">
+                            <div class="card-icon val-cyan">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                                    <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                                    <line x1="8" y1="2" x2="8" y2="18"></line>
+                                    <line x1="16" y1="6" x2="16" y2="22"></line>
+                                </svg>
+                            </div>
+                            <h3>Geography</h3>
+                        </div>
+                        <ul class="stats-list">
+                            <li>
+                                <span class="label">Total Area</span>
+                                <span class="value" id="info-area">0 km²</span>
+                            </li>
+                            <li>
+                                <span class="label">Coordinates</span>
+                                <span class="value" id="info-coordinates">0° N, 0° E</span>
+                            </li>
+                            <li>
+                                <span class="label">Navigation</span>
+                                <a class="value link-map" id="info-map" href="#" target="_blank" rel="noopener noreferrer">
+                                    <span>Google Maps</span>
+                                    <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li class="borders-row">
+                                <span class="label">Bordering Countries</span>
+                                <div id="info-borders" class="border-pills">
+                                    <!-- Bordering badges populated by JS -->
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Card 3: Capital Weather -->
+                    <section class="details-card glass-card card-weather" id="weather-card-element">
+                        <div class="card-title weather-header">
+                            <div class="weather-title-group">
+                                <h3 id="weather-capital-name">Capital Weather</h3>
+                                <span class="weather-sub">Real-time weather forecast</span>
+                            </div>
+                            <div class="weather-icon-indicator" id="weather-icon-container">
+                                <!-- Dynamic weather SVG inserted via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Weather States -->
+                        <div id="weather-loading" class="shimmer weather-skeleton-box hidden"></div>
+                        <div id="weather-error" class="weather-error-box hidden">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                            <span>Unable to fetch local weather.</span>
+                        </div>
+
+                        <div id="weather-content" class="weather-report">
+                            <div class="weather-temperature">
+                                <span class="num" id="weather-temp">0</span><span class="unit">°C</span>
+                            </div>
+                            <p class="weather-condition" id="weather-description">Clear Sky</p>
+                            
+                            <div class="weather-stats">
+                                <div class="weather-stat-item">
+                                    <div class="icon">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+                                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="data">
+                                        <span class="val" id="weather-humidity">0%</span>
+                                        <span class="lbl">Humidity</span>
+                                    </div>
+                                </div>
+                                <div class="weather-stat-item">
+                                    <div class="icon">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+                                            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="data">
+                                        <span class="val" id="weather-wind">0 km/h</span>
+                                        <span class="lbl">Wind Speed</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Main JS Application Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
